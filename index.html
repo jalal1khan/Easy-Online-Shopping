@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyMart | Admin + Customer Orders</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="nav">
+        <div class="logo"><span>🛒</span>EasyMart</div>
+        <div class="nav-menu">
+            <button class="nav-btn active" data-page="home">Home</button>
+            <button class="nav-btn" data-page="shop">Shop</button>
+            <button class="nav-btn" data-page="cart">Cart</button>
+            <button class="nav-btn" data-page="admin">Admin</button>
+            <button class="nav-btn" data-page="about">About</button>
+            <button class="nav-btn" id="loginBtn">Login</button>
+            <span class="nav-count" id="welcomeName">Guest</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HOME -->
+    <section id="home" class="page active fade-in">
+        <div class="welcome-box">
+            <div class="welcome-glow"></div>
+            <div class="welcome-left">
+                <span class="welcome-badge">
+                    <span>⚡</span> One-File Animated Mart App
+                </span>
+                <h1>Welcome to EasyMart Your mini online mart</h1>
+                <p>
+                    Buy groceries, clothes, shoes, dry fruits, snacks and drinks.  
+                    Smooth animations, clear prices, simple order summary.
+                </p>
+                <div class="welcome-buttons">
+                    <button class="btn btn-primary" onclick="goToPage('shop')">Start Shopping</button>
+                    <button class="btn btn-secondary" onclick="openLogin()">Login / Set Name</button>
+                </div>
+            </div>
+            <div class="welcome-right">
+                <div class="welcome-card">
+                    <h3>Today’s Highlights</h3>
+                    <p>Fruit combo, dry fruits discount and new sneakers added.</p>
+                    <div class="welcome-mini">
+                        <span>🥭 Fruit Combos</span>
+                        <span>👕 New Clothes</span>
+                    </div>
+                    <div class="welcome-mini">
+                        <span>🥜 Dry Fruits</span>
+                        <span>👟 Shoes Sale</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="page">
+        <h2 class="section-title">Shop</h2>
+        <p class="section-sub">Choose items and add to cart. Confirm order to see final total.</p>
+
+        <div class="filters">
+            <span>Filter:</span>
+            <button class="filter-pill active" data-cat="all">All</button>
+            <button class="filter-pill" data-cat="Groceries">Groceries</button>
+            <button class="filter-pill" data-cat="Clothes">Clothes</button>
+            <button class="filter-pill" data-cat="Shoes">Shoes</button>
+            <button class="filter-pill" data-cat="Dry Fruits">Dry Fruits</button>
+            <button class="filter-pill" data-cat="Snacks">Snacks</button>
+            <button class="filter-pill" data-cat="Beverages">Beverages</button>
+
+            <input type="text" id="searchBox" class="search-box" placeholder="Search item...">
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="page">
+        <h2 class="section-title">Your Cart</h2>
+        <p class="section-sub">Review selected items and confirm your order.</p>
+
+        <div class="cart-layout">
+            <div>
+                <div class="cart-items" id="cartItems">
+                    <div class="cart-empty">Cart is empty. Go to Shop and add some items.</div>
+                </div>
+
+                <!-- CUSTOMER RECENT ORDERS -->
+                <div class="recent-orders-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <strong>Your Orders (Realtime)</strong>
+                        <span style="font-size:0.8rem;color:var(--muted);">Login with your name to see.</span>
+                    </div>
+                    <div id="customerOrdersList" style="margin-top:6px;"></div>
+                </div>
+            </div>
+
+            <div class="cart-summary" id="cartSummaryBox">
+                <div class="cart-row">
+                    <span>Customer:</span>
+                    <span id="cartCustomer">Guest</span>
+                </div>
+                <div class="cart-row">
+                    <span>Total items:</span>
+                    <span id="cartTotalItems">0</span>
+                </div>
+                <div class="cart-row total">
+                    <span>Total price:</span>
+                    <span id="cartTotalPrice">Rs 0</span>
+                </div>
+                <button class="btn btn-primary btn-full" id="confirmOrderBtn">Confirm Order</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin" class="page">
+        <h2 class="section-title">Admin Panel</h2>
+        <p class="section-sub">Login as admin, view customer orders and confirm them.</p>
+
+        <div class="admin-layout">
+            <!-- ADD PRODUCT BOX -->
+            <div class="admin-box">
+                <h3>Add Product</h3>
+                <div class="admin-error" id="adminError"></div>
+
+                <label for="adminName">Product Name</label>
+                <input type="text" id="adminName" placeholder="e.g. Mango Juice">
+
+                <label for="adminPrice">Price (Rs)</label>
+                <input type="number" id="adminPrice" placeholder="e.g. 200" min="1">
+
+                <label for="adminCategory">Category</label>
+                <select id="adminCategory">
+                    <option value="">Select category</option>
+                    <option value="Groceries">Groceries</option>
+                    <option value="Clothes">Clothes</option>
+                    <option value="Shoes">Shoes</option>
+                    <option value="Dry Fruits">Dry Fruits</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Beverages">Beverages</option>
+                </select>
+
+                <label for="adminImage">Image URL</label>
+                <input type="text" id="adminImage" placeholder="Paste image URL (optional)">
+
+                <label for="adminDesc">Short Description</label>
+                <textarea id="adminDesc" placeholder="e.g. Fresh and tasty."></textarea>
+
+                <div style="margin-top:10px; text-align:right;">
+                    <button class="btn btn-secondary" onclick="clearAdminForm()">Clear</button>
+                    <button class="btn btn-primary" onclick="addAdminProduct()">Add Product</button>
+                </div>
+            </div>
+
+            <!-- CURRENT PRODUCTS -->
+            <div class="admin-box">
+                <h3>Current Products</h3>
+                <p style="font-size:0.8rem; color:var(--muted);">
+                    Shows all products currently in the shop list.
+                </p>
+                <div class="admin-product-list" id="adminProductList"></div>
+            </div>
+
+            <!-- ADMIN LOGIN + REALTIME ORDERS -->
+            <div class="admin-box" style="grid-column: 1 / -1;">
+                <h3>Admin Orders Area</h3>
+
+                <!-- ADMIN LOGIN -->
+                <div class="admin-login-box">
+                    <div style="font-size:0.85rem; margin-bottom:4px;">
+                        Login as admin to manage orders.
+                    </div>
+                    <div class="admin-error" id="adminLoginError"></div>
+                    <label for="adminIdInput">Admin ID</label>
+                    <input type="text" id="adminIdInput" placeholder="e.g. admin">
+
+                    <label for="adminPasswordInput">Password</label>
+                    <input type="password" id="adminPasswordInput" placeholder="e.g. 12345">
+
+                    <div style="margin-top:6px; text-align:right;">
+                        <button class="btn btn-secondary" onclick="logoutAdmin()" id="adminLogoutBtn" style="display:none;">Logout</button>
+                        <button class="btn btn-primary" onclick="loginAdmin()" id="adminLoginBtn">Login</button>
+                    </div>
+                </div>
+
+                <!-- REALTIME ORDERS (HIDDEN UNTIL ADMIN LOGIN) -->
+                <div id="adminOrdersWrapper" style="display:none; margin-top:8px;">
+                    <p style="font-size:0.8rem; color:var(--muted);">
+                        Orders saved when customer clicks "Place Order".
+                        Admin can confirm the order; status will show to customer.
+                    </p>
+                    <div class="admin-product-list" id="adminOrdersList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+        <h2 class="section-title">About EasyMart</h2>
+        <p class="section-sub">Animated single-file mart project in HTML, CSS and JavaScript.</p>
+
+        <div class="info-box">
+            <p>Features:</p>
+            <ul>
+                <li>Nice welcome page with floating animations.</li>
+                <li>Pages: Home, Shop, Cart, Admin, About (sections).</li>
+                <li>Multiple categories with many products.</li>
+                <li>Product cards with image zoom and hover animation.</li>
+                <li>Cart with total items and price, plus confirm order popup.</li>
+                <li>Login popup to set customer name.</li>
+                <li>Admin panel to add products to shop (in memory only).</li>
+                <li>Realtime Firebase orders for both admin and customer.</li>
+                <li>Admin login (ID + password) protecting orders area.</li>
+                <li>Order status: Pending / Confirmed visible to both.</li>
+                <li>Customer sees only their own orders after login.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2025 EasyMart — Admin & Customer order demo.
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-cover" id="loginModal">
+    <div class="modal fade-in">
+        <h3>Login / Set Name</h3>
+        <p>Write your name. We will show it on the top, in cart and filter your orders.</p>
+        <div class="error" id="loginError"></div>
+        <label for="userNameInput">Your name</label>
+        <input type="text" id="userNameInput" placeholder="e.g. Jalal Khan">
+        <div style="text-align:right; margin-top:4px;">
+            <button class="btn btn-secondary" onclick="closeLogin()">Cancel</button>
+            <button class="btn btn-primary" onclick="doLogin()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- ORDER CONFIRM MODAL -->
+<div class="modal-cover" id="orderModal">
+    <div class="order-modal fade-in">
+        <h3>Order Summary</h3>
+        <div class="order-list" id="orderList"></div>
+        <div class="order-total" id="orderTotal"></div>
+        <div style="text-align:right; margin-top:4px;">
+            <button class="btn btn-secondary" onclick="closeOrderModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="placeOrder()">Place Order</button>
+        </div>
+    </div>
+</div>
+
+<!-- FIREBASE (COMPAT) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<!-- MAIN SCRIPT -->
+<script src="script.js"></script>
+</body>
+</html>
